@@ -1,3 +1,5 @@
+# This was created using Claude Sonnet 5.5, just sharing publicly in case anyone else would find it useful. 
+
 # Yellow Tint
 
 Adjustable yellow screen tint for web pages **and** PDFs. PDFs open in a bundled PDF.js
@@ -41,43 +43,6 @@ No `tabs`, `activeTab`, `downloads` or `scripting` permissions are used.
   Original URL is passed as `viewer.html?file=<url>`.
 - To always use Chrome's viewer: untick **Open PDFs in the Yellow Tint viewer** in the popup, or use
   **Native viewer** in the viewer toolbar for a single PDF.
-
-## Manual test checklist
-
-Reload the extension after each code change, and reload test tabs.
-
-**Tint basics**
-- [ ] Popup: toggle, hue, intensity, brightness and "Reset to yellow" update the open tab *without reload*, and also a second open tab.
-- [ ] Preview swatch matches the page tint; arrow keys and Tab work on every control; focus rings are visible.
-- [ ] Restart Chrome: settings persist. Shortcut toggles the tint; badge shows "off" when disabled.
-
-**Normal site** (e.g. a news article)
-- [ ] Text remains crisp; colours are warmed, not washed out; links and buttons still click; text selects.
-- [ ] "Disable on this site" removes the tint there only; the Disabled-sites list removes it again.
-- [ ] Untick "Tint images and videos": images and video stay untinted (rects may lag slightly on fast scroll).
-
-**Dark-themed site** (e.g. GitHub dark)
-- [ ] Tint is subtle: expected, because multiply can't lighten black. Light areas (code blocks, images) are tinted.
-
-**YouTube fullscreen**
-- [ ] Press `f`: tint remains over the fullscreen player and returns to normal when you exit. Check the hole mode too.
-- [ ] Embedded YouTube iframe fullscreen on a third-party page is also tinted.
-
-**Iframe-heavy page** (e.g. a CodePen result or a page with several embeds)
-- [ ] Iframe content is tinted **once** (not darker than the surrounding page).
-- [ ] A SPA route change keeps the tint. Running `document.body.innerHTML=''` in DevTools keeps it. Removing `<yt-yellow-tint-overlay>` from the DOM brings it back immediately.
-
-**PDFs**
-- [ ] *Long text PDF*: opens in the viewer tab, tinted; page nav, zoom, Fit width, text selection, Ctrl+F (matches highlighted, Enter / Shift+Enter), Download, Print all work.
-- [ ] *Scanned image PDF*: renders; notice says there is no text layer.
-- [ ] *Password-protected PDF*: password dialog; wrong password re-prompts; Cancel shows a recoverable message.
-- [ ] *Large file (100+ pages)*: first page appears before the download finishes; scrolling is smooth; jump to page 100; memory stays reasonable. Print is slow here (expected).
-- [ ] *Local file*: with "Allow access to file URLs" **on**, a `file:///…pdf` opens in the viewer. With it **off**, "Choose a PDF file…" works and instructions are shown if you open the viewer with `?file=file:///…`.
-- [ ] *Remote file*: a `https://…/x.pdf` link opens in the viewer; a URL with `?a=1&b=2` works; a PDF with no `.pdf` extension (served as `application/pdf`) is caught (brief flash of the native viewer is expected).
-- [ ] Failed fetch (offline or 404 URL): clear error, Retry and "Open in Chrome's native viewer" buttons work.
-- [ ] Scroll to page 20, zoom, close the tab, reopen the same PDF: position and zoom restored.
-- [ ] Moving popup sliders while a viewer tab is open updates that tab live.
-- [ ] Untick "Open PDFs in the Yellow Tint viewer": `.pdf` links open natively. Re-tick: back to the viewer. "Native viewer" button reopens a single PDF natively.
 
 ## Known limitations
 
