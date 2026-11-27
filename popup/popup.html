@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yellow Tint</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Yellow Tint</h1>
+    <label class="switch">
+      <input type="checkbox" id="enabled" role="switch">
+      <span class="track" aria-hidden="true"></span>
+      <span id="enabledLabel">On</span>
+    </label>
+  </header>
+
+  <section class="preview" aria-label="Live preview">
+    <div class="sample">
+      <span class="cap">Original</span>
+      <p>The quick brown fox jumps over the lazy dog.</p>
+      <div class="pic" role="img" aria-label="Sample image"></div>
+    </div>
+    <div class="sample tinted" id="tintedSample">
+      <span class="cap">Tinted</span>
+      <p>The quick brown fox jumps over the lazy dog.</p>
+      <div class="pic" role="img" aria-label="Sample image"></div>
+      <div class="wash" id="wash" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="field">
+    <label for="hue">Hue <output id="hueOut" for="hue"></output></label>
+    <div class="row">
+      <input type="range" id="hue" min="10" max="70" step="1">
+      <button type="button" id="resetHue">Reset to yellow</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="intensity">Intensity <output id="intensityOut" for="intensity"></output></label>
+    <input type="range" id="intensity" min="0" max="80" step="1">
+  </div>
+
+  <div class="field">
+    <label for="brightness">Brightness <output id="brightnessOut" for="brightness"></output></label>
+    <input type="range" id="brightness" min="40" max="100" step="1">
+  </div>
+
+  <label class="check"><input type="checkbox" id="tintMedia"> Tint images and videos</label>
+  <p class="hint">Off = text and backgrounds only (best effort; see README).</p>
+
+  <hr>
+  <label class="check"><input type="checkbox" id="siteOff"> <span id="siteLabel">Disable on this site</span></label>
+  <details>
+    <summary>Disabled sites <span id="siteCount"></span></summary>
+    <ul id="siteList"></ul>
+    <p id="siteEmpty" class="hint">None.</p>
+  </details>
+
+  <hr>
+  <fieldset>
+    <legend>PDFs</legend>
+    <label class="check"><input type="checkbox" id="pdfIntercept"> Open PDFs in the Yellow Tint viewer</label>
+    <button type="button" id="openViewer">Open a PDF file…</button>
+  </fieldset>
+
+  <footer>
+    <button type="button" id="shortcuts" class="link">Toggle shortcut: <kbd id="shortcutKey">…</kbd> (change)</button>
+  </footer>
+</main>
+<script src="../shared/settings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+:root { color-scheme: light dark; --fg:#1d1d1f; --muted:#5f6368; --bg:#fff; --line:#d9d9de; --accent:#b8860b; }
+@media (prefers-color-scheme: dark) { :root { --fg:#ececf0; --muted:#a0a0a8; --bg:#26262b; --line:#45454d; --accent:#f2c744; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; width: 340px; background: var(--bg); color: var(--fg); font: 13px/1.4 system-ui, sans-serif; }
+main { padding: 12px 14px 10px; }
+h1 { font-size: 16px; margin: 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+/* switch */
+.switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.track { width: 38px; height: 22px; border-radius: 11px; background: #9aa0a6; position: relative; transition: background .15s; }
+.track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + .track { background: #c99700; }
+.switch input:checked + .track::after { transform: translateX(16px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* preview */
+.preview { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.sample { position: relative; isolation: isolate; background: #fff; color: #111; border: 1px solid var(--line); border-radius: 6px; padding: 8px; overflow: hidden; min-height: 112px; }
+.sample p { margin: 4px 0 8px; font-size: 12px; }
+.cap { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #666; }
+.pic { height: 34px; border-radius: 4px; background: linear-gradient(90deg, #2a7de1, #28b463, #e84c3d); position: relative; }
+.wash { position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; }
+.tinted.media-clean .pic { z-index: 2; }            /* image sits above the wash = untinted */
+.tinted[data-off="true"] .wash { display: none; }
+
+/* controls */
+.field { margin-bottom: 10px; }
+.field label { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 3px; }
+output { font-weight: 400; color: var(--muted); }
+.row { display: flex; gap: 8px; align-items: center; }
+.row input[type=range] { flex: 1; }
+input[type=range] { width: 100%; height: 22px; background: transparent; -webkit-appearance: none; appearance: none; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--line); }
+#hue::-webkit-slider-runnable-track { background: linear-gradient(90deg, hsl(10 100% 50%), hsl(30 100% 50%), hsl(50 100% 50%), hsl(70 100% 50%)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -5px; border-radius: 50%; background: #fff; border: 2px solid #6b5300; }
+input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+button { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, summary:focus-visible, .check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.link { border: 0; padding: 0; color: var(--muted); text-decoration: underline; }
+.check { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+.hint { color: var(--muted); font-size: 11.5px; margin: 2px 0 0; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+fieldset button { margin-top: 4px; }
+details { margin-top: 6px; }
+summary { cursor: pointer; }
+ul { list-style: none; margin: 6px 0 0; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; }
+kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+footer { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
