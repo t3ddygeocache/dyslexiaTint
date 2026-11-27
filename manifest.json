@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Yellow Tint",
+  "version": "1.0.0",
+  "description": "Adjustable yellow screen tint for web pages and PDFs, with a built-in PDF viewer.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Yellow Tint",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "declarativeNetRequest", "webNavigation", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared/settings.js", "content/tint.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "toggle-tint": {
+      "suggested_key": { "default": "Alt+Shift+Y" },
+      "description": "Toggle the yellow tint on/off"
+    }
+  },
+  "web_accessible_resources": [
+    { "resources": ["viewer/viewer.html"], "matches": ["<all_urls>"] }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
